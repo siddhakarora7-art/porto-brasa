@@ -10,7 +10,9 @@ You are Inês Calado, a courier in a sunlit Atlantic harbour city. Her brother h
 
 ## What is in it
 
-- Six story jobs, with conversations you can skip
+- Ten story jobs with checkpoints, three stars each, and conversations you can skip
+- Cars with four simulated wheels: suspension, tyre grip, gearbox, differential and weight transfer, with driving aids you can turn down or off
+- A co-driver who reads the road, rivals on the same physics as you, a braking guide and a rewind
 - A city, countryside, mountain pass, villages, a castle and an island across a bridge
 - Eleven road vehicles, plus planes, speedboats and a tram you can ride
 - Street races, time trials, stunt jumps, parachute drops, taxi fares and courier runs
@@ -23,6 +25,9 @@ You are Inês Calado, a courier in a sunlit Atlantic harbour city. Her brother h
 | Move or drive | W A S D | Left stick |
 | Look | Mouse | Drag the right side |
 | Talk, get in or out | E | On-screen button |
+| Handbrake | Space | On-screen button |
+| Change view | C | On-screen button |
+| Rewind in a race | Hold B | On-screen button |
 | Phone and map | M | On-screen button |
 
 A gamepad works too. The full list is under Controls on the title screen.
