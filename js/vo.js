@@ -1,0 +1,13 @@
+// The cast's voices. The recordings are bundled twenty to a file, in script order; the index says where each line sits.
+export const key = (who, t) => { let a = 0x811c9dc5, b = 0x1b873593; for (const c of who + '|' + t) { const k = c.codePointAt(0); a = Math.imul(a ^ k, 0x01000193) >>> 0; b = Math.imul(b + k, 0x85ebca6b) >>> 0; b ^= b >>> 13; } return a.toString(36) + (b >>> 0).toString(36).slice(0, 4); };
+export class Voice {
+  constructor(au) { this.au = au; this.ix = {}; this.buf = new Map(); this.pk = new Map(); this.on = true; this.src = null; fetch('assets/vo/index.json').then(r => r.ok ? r.json() : {}).then(j => { this.ix = j; }).catch(() => { }); }
+  has(who, t) { const k = key(who, t); return this.ix[k] ? k : null; }
+  get(k) { let p = this.buf.get(k); if (!p) { const [, n, o, l] = this.ix[k]; p = this.pack(n).then(b => this.au.c.decodeAudioData(b.slice(o, o + l))).catch(() => { this.buf.delete(k); return null; }); this.buf.set(k, p); if (this.buf.size > 90) this.buf.delete(this.buf.keys().next().value); } return p; }
+  pack(n) { let p = this.pk.get(n); if (!p) { p = fetch(`assets/vo/p${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); p.catch(() => this.pk.delete(n)); this.pk.set(n, p); if (this.pk.size > 4) this.pk.delete(this.pk.keys().next().value); } return p; }
+  // fetch what is about to be said
+  ready(L) { if (!this.au.c) return; for (const [w, t] of L) { const k = this.has(w, t); if (k) this.get(k); } }
+  // how: '' in the room, 'phone' through an earpiece, 'radio' through a worse one. Returns how long it lasts, 0 if there is no recording
+  say(who, t, how = '') { const k = this.has(who, t); this.stop(); if (!k || !this.on || !this.au.c) return k && this.on ? this.ix[k][0] : 0; const id = this.id = (this.id || 0) + 1; this.get(k).then(b => { if (!b || this.id !== id) return; const c = this.au.c, s = c.createBufferSource(), g = c.createGain(); s.buffer = b; let n = s; if (how) { const h = c.createBiquadFilter(), l = c.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = how === 'radio' ? 620 : 360; l.type = 'lowpass'; l.frequency.value = how === 'radio' ? 2300 : 3600; n.connect(h); h.connect(l); n = l; if (how === 'radio') { const w = c.createWaveShaper(), a = new Float32Array(257); for (let i = 0; i < 257; i++) a[i] = Math.tanh((i / 128 - 1) * 4.5); w.curve = a; n.connect(w); n = w; } } g.gain.value = how === 'radio' ? .55 : how ? 1.25 : 1.15; n.connect(g); g.connect(this.au.vg); s.start(); this.src = s; this.au.duck?.(b.duration); }); return this.ix[k][0]; }
+  stop() { this.id = (this.id || 0) + 1; try { this.src?.stop(); } catch { } this.src = null; this.au.duck?.(0); }
+}

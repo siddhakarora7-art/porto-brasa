@@ -50,3 +50,28 @@ All from Sketchfab, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/
 
 Wall, shopfront, advert and mural pictures were generated for this game with FLUX.2 klein (Apache 2.0) and Gemini image models. Shop names, signs and brands in the city are invented.
 Depth of the shopfronts was estimated with Depth Anything V2 Small (Apache 2.0).
+
+Furniture and fittings inside the shops and the flat, resized and repainted. CC BY 4.0 unless noted (https://creativecommons.org/licenses/by/4.0/)
+- "Bar Stool" by commonspence, https://sketchfab.com/3d-models/518fe01989904bf48a4a04980bc578af
+- "Bar stool" by zhmyhers, https://sketchfab.com/3d-models/e319d61521a64d1c91d77552ce5f5047
+- "Bed" by Ankledot, https://sketchfab.com/3d-models/679c0f112f894623917b0599e9bb9d17
+- "Canarian Cafe -cash register" by lanzaboy, https://sketchfab.com/3d-models/a785cf24aa624c30a69b59c60c473d8d
+- "Chocolate Beech Bookshelf (FREE)" by dr.badass2142, https://sketchfab.com/3d-models/77f811c4953d4d9295c85ce8aa3fee7a
+- "Commercial Coffee Machine" by mreslan, https://sketchfab.com/3d-models/bab05bc7805d4b0dbc2cdcbb48441956
+- "Couch" by jeandiz, https://sketchfab.com/3d-models/51afb7573410472ca3d1c181f31add07
+- "fridge" by susidko.dima, https://sketchfab.com/3d-models/77e19e91f00e40a983d4d41ccb524ec7
+- "Game Ready Bakery Asset Pack" by meerschaumdigital, https://sketchfab.com/3d-models/5fffce6e9a2d4c9b999e0f574d0b05f1
+- "Light Oak Bookshelf (FREE)" by dr.badass2142, https://sketchfab.com/3d-models/733befd08ca549bf8fd3db5a0c1a1934
+- "Mannequin (1900s): M size" by alekseimoskvin1, https://sketchfab.com/3d-models/edce03ca9ee8410b8e0485504597389b
+- "Old Barber Chair" by bunnypew, https://sketchfab.com/3d-models/a200eda7c8404d848079d68375425411
+- "Old Desk Lamp" by maxencerouillet, https://sketchfab.com/3d-models/693529b6817a4632bc812394a48f06b0
+- "Old Sofa" by glezova, https://sketchfab.com/3d-models/3fe7ed15c42e48b8820792e8cef64f93
+- "Pool Table" by EpicRatt, https://sketchfab.com/3d-models/b70954caef624015a7ab415189c7088f
+- "Potted Monstera Deliciosa Mid-Century" by ChubbyPanda, https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629
+- "Pub counter" by chris_models, https://sketchfab.com/3d-models/e3fe5390541649a0bb4dee299e3b07e7
+- "Store Shelves" by better_peter, https://sketchfab.com/3d-models/8406794ee19b4af49e0ccc02d1132915
+- "Table Chair Restaurant Pack Low poly models" by chris_models, https://sketchfab.com/3d-models/8b0a984f0d9f47b48aff07c232960653
+- "Tall Potted House Plant" by devoncarlson, https://sketchfab.com/3d-models/9d67ee5efd7e414ebf81a3dcc6bf7ada
+- "Wooden Wardrobe" by shedmon, https://sketchfab.com/3d-models/b9db1b526f86472c9cd2f6a925169fd2
+
+Character voices were synthesised for this game with Kokoro-82M by hexgrad (Apache 2.0), https://huggingface.co/hexgrad/Kokoro-82M. They are blends and imitate no real person.

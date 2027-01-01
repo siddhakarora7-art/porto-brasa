@@ -1,7 +1,7 @@
 // Keeps the picture moving evenly. It watches the time between screen refreshes, trades sharpness for speed in small steps,
 // and if sixty pictures a second can't be held it settles on a rock-steady thirty, which looks far smoother than a wobbling forty-five.
 export class Pace {
-  constructor(game, auto) { this.g = game; this.auto = auto; this.h = []; this.mode = 60; this.bad = 0; this.good = 0; this.trims = 0; this.ceil = 1; this.odd = 0; this.t = 0; this.carry = 0; this.hz = 0; this.fix = 0; this.cap = 0; }
+  constructor(game, auto) { this.g = game; this.auto = auto; this.h = []; this.mode = 60; this.bad = 0; this.good = 0; this.trims = 0; this.top = game.Q?.lite ? 1.2 : 1; this.ceil = this.top; this.odd = 0; this.t = 0; this.carry = 0; this.hz = 0; this.fix = 0; this.cap = 0; }
   // returns the time step for this refresh, or 0 to skip drawing it
   step(raw) {
     if (raw > .25) { this.h.length = 0; this.hold = 0; this.skip = 0; return 1 / 60; } this.t += raw; this.h.push(raw); if (this.h.length > 45) this.h.shift();
@@ -21,7 +21,7 @@ export class Pace {
       this.drip = (this.drip || 0) + (late - (this.drip || 0)) * Math.min(1, dt * .25); if (m > 18.4 || late > .08 || this.drip > .035 && g.scale > .73) { this.bad += dt * (m > 24 ? 2 : 1); this.good = 0; } else { this.bad = Math.max(0, this.bad - dt * 1.5); this.good += dt; }
       if (this.bad > 1.1 && !this.tested && m > 30) { this.tested = this.test = 1; this.from = g.scale; this.bad = 0; this.h.length = 0; g.setScale(.55); return; }
       if (this.bad > 1.1) { this.bad = 0; this.h.length = 0; this.drip = 0; if (this.lift && this.t - this.lift < 6) { this.ceil = Math.max(.55, g.scale - .04); this.rest = Math.min(240, (this.rest || 14) * 2.5); } if (g.scale > .72) g.setScale(g.scale - (m > 26 ? .14 : .08)); else if (this.trims < 2) g.trim(++this.trims); else if (g.scale > .60) g.setScale(.58); else this.slow(); }
-      else if (this.good > (this.rest || 14) && g.scale < 1 && (g.scale < this.ceil - .02 || this.good > 90)) { this.good = 0; this.lift = this.t; if (g.scale >= this.ceil - .02) this.ceil = 1; g.setScale(Math.min(this.ceil, g.scale + .04)); }
+      else if (this.good > (g.scale < .99 ? this.rest || 14 : Math.max(30, this.rest || 0)) && g.scale < this.top - .02 && (g.scale < this.ceil - .02 || this.good > 90)) { this.good = 0; this.lift = this.t; if (g.scale >= this.ceil - .02) this.ceil = this.top; g.setScale(Math.min(this.ceil, g.scale + (g.scale < .99 ? .04 : .10))); }
     } else {
       const lim = this.cap ? 36.5 : 19.5; if (m > lim || late > .08) { this.bad += dt; this.good = 0; } else { this.bad = Math.max(0, this.bad - dt); this.good += dt; } if (this.bad > 1.6) { this.bad = 0; this.h.length = 0; if (g.scale > .6) g.setScale(g.scale - .08); else if (this.trims < 3) g.trim(++this.trims); this.ceil = g.scale; } else if (this.good > 8 && g.scale < Math.min(this.ceil, 1) - .02) { this.good = 0; g.setScale(g.scale + .06); }
     }

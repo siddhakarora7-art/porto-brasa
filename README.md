@@ -6,11 +6,12 @@ An original open-world driving and crime game that runs in the browser.
 
 ![The old town of Porto Brasa](cover.jpg)
 
-You are Inês Calado, a courier in a sunlit Atlantic harbour city. Her brother has been framed, and the jobs she takes are the way to clear his name. The story, characters, city, cars, brands and music were made for this game.
+You are Inês Calado, a courier in a sunlit Atlantic harbour city. Six months ago she drove her brother through a storm and watched him get arrested. The jobs she takes are the way to find out who sold him. The story, characters, city, cars, brands and music were made for this game.
 
 ## What is in it
 
-- Ten story jobs with checkpoints, three stars each, and conversations you can skip
+- Thirteen voiced story jobs with checkpoints, three stars each, two choices, two endings, and conversations you can skip
+- Shops you can walk into: cafés, taverns, barbers, clothes shops, corner shops and arcades, plus a flat of your own
 - Cars with four simulated wheels: suspension, tyre grip, gearbox, differential and weight transfer, with driving aids you can turn down or off
 - A co-driver who reads the road, rivals on the same physics as you, a braking guide and a rewind
 - A city, countryside, mountain pass, villages, a castle and an island across a bridge

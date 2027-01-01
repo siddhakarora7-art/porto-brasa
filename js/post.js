@@ -64,9 +64,9 @@ void main(){vec2 c=vUv-.5;float r2=dot(c*asp,c*asp);vec3 col;
  col*=ex*(1.-r2*.34); float L=dot(col,vec3(.2126,.7152,.0722));
  // film response: cool shade, warm light, colour kept in the midtones
  col*=mix(vec3(.985,1.,1.03),vec3(1.03,1.,.955),smoothstep(.02,.75,L)); col=aces(col*1.32); float l=dot(col,vec3(.2126,.7152,.0722)); col=max(mix(vec3(l),col,sat),0.);
- col=pow(col,vec3(1./2.2)); col=mix(col,col*col*(3.-2.*col),.24);
+ col=pow(col,vec3(1./2.2)); col=mix(col,col*col*(3.-2.*col),.34);
  float g=fract(sin(dot(gl_FragCoord.xy+mod(time,7.)*61.,vec2(12.9898,78.233)))*43758.5453)-.5; col+=g*.017*(1.-.5*l); col=mix(col,vec3(.55,.02,.02)*l*1.6,hurt*smoothstep(.02,.45,r2)); gl_FragColor=vec4(col*fade,1.);}`,
-      { ...cam, t: val(null), b: val(null), a: val(null), sr: val(null), ex: val(1), bl: val(.55), time: val(0), speed: val(0), hurt: val(0), fade: val(1), sat: val(1.1), ray: val(0), sun: val(new THREE.Vector2()), asp: val(new THREE.Vector2(1, 1)), dof: val(0), foc: val(5), warm: val(0) }, { ...(Q.ao ? { HASAO: 1 } : {}), ...(Q.ssr ? { HASSR: 1 } : {}), ...(deep ? { HASDEPTH: 1 } : {}), ...(Q.small && !Q.sharp ? {} : { SHARP: 1 }) });
+      { ...cam, t: val(null), b: val(null), a: val(null), sr: val(null), ex: val(1), bl: val(.55), time: val(0), speed: val(0), hurt: val(0), fade: val(1), sat: val(1.16), ray: val(0), sun: val(new THREE.Vector2()), asp: val(new THREE.Vector2(1, 1)), dof: val(0), foc: val(5), warm: val(0) }, { ...(Q.ao ? { HASAO: 1 } : {}), ...(Q.ssr ? { HASSR: 1 } : {}), ...(deep ? { HASDEPTH: 1 } : {}), ...(Q.small && !Q.sharp ? {} : { SHARP: 1 }) });
     this.q = new FullScreenQuad(); this.sunV = new THREE.Vector3();
   }
   cut(k) { const d = new Uint8Array(k === 'ao' ? [255, 255, 0, 255] : [0, 0, 0, 0]), t = new THREE.DataTexture(d, 1, 1); t.needsUpdate = true; if (k === 'ao') { if (!this.aoRT) return; this.aoRT.dispose(); this.aoRT2.dispose(); this.aoRT = this.aoRT2 = null; this.fin.uniforms.a.value = t; } else { if (!this.srRT) return; this.srRT.dispose(); this.srRT2.dispose(); this.srRT = this.srRT2 = null; this.fin.uniforms.sr.value = t; } }

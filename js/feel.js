@@ -5,7 +5,7 @@ const V = new THREE.Vector3(), L = new THREE.Vector3(), M = new THREE.Matrix4();
 export const VIEWS = ['Close', 'Far', 'Bonnet', 'Driver'];
 // ---- hands and feet
 export function hands(g, c, dt) {
-  const I = g.in, want = -I.mx; if (I.touch || I.pad) { const q = Math.sign(want) * Math.pow(Math.abs(want), 1.45); c.inS = lerp(c.inS || 0, q, Math.min(1, dt * 20)); } else { const v = c.speed, s = want === 0 || want * (c.inS || 0) < 0 ? 1 / (.085 + v * .0022) : 1 / (.13 + v * .0042); c.inS = (c.inS || 0) + clamp(want - (c.inS || 0), -s * dt, s * dt); }
+  const I = g.in, want = -I.mx; if (I.touch || I.pad) { const q = Math.sign(want) * Math.pow(Math.abs(want), 1.12); c.inS = lerp(c.inS || 0, q, Math.min(1, dt * 34)); } else { const v = c.speed, s = want === 0 || want * (c.inS || 0) < 0 ? 1 / (.05 + v * .0010) : 1 / (.07 + v * .0020); c.inS = (c.inS || 0) + clamp(want - (c.inS || 0), -s * dt, s * dt); }
   const t = I.thr, r = Math.abs(t) > Math.abs(c.thr) && t * c.thr >= 0 ? 9 : 16; c.thr = Math.abs(t) < .02 && Math.abs(c.thr) < .06 ? 0 : (c.thr || 0) + clamp(t - (c.thr || 0), -r * dt, r * dt); c.brk = 0; c.hand = I.hand ? 1 : 0; c.man = g.opts?.man ? 1 : 0; if (c.man) { if (I.take('ShiftLeft') || I.take('ShiftRight') || I.take('GearUp')) c.ask = 1; else if (I.take('KeyZ') || I.take('GearDn')) c.ask = -1; }
   const o = g.opts?.aid; g.aid = o === undefined || o === '' ? (I.touch ? 0 : 1) : +o; rumble(g, c, dt);
 }
