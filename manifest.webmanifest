@@ -1,0 +1,11 @@
+{
+  "name": "Porto Brasa",
+  "short_name": "Porto Brasa",
+  "description": "An original open-world driving and crime game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0c2238",
+  "theme_color": "#0c2238",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

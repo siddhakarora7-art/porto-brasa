@@ -1,0 +1,52 @@
+Porto Brasa: an original game. Story, characters, city, code, sound and music were made for it.
+
+Vehicles, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Renamed, repainted, reoriented, simplified, wheels separated, opening doors cut and lined, plates and livery added.
+  Generic sedan 2010; Generic SUV; Modern Hatchback; '07 Generic Coupe; Generic Japan pickup;
+  Light Box Truck; Generic Group B Hatchback, by Daniel Zhabotinsky (DanielZhabotinsky on Sketchfab)
+  Generic Town Bus, by own.guest (Sketchfab)
+  Car Concept, by Eric Chadwick, Darmstadt Graphics Group, from the Khronos glTF Sample Assets,
+  after a public-domain model by Unity Fan. Logo textures removed.
+People and motion: Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt)
+Surfaces: CC0 materials from ambientCG, Poly Haven, cgbookcase, ShareTextures and TextureCan, via MatSynth
+Rooms behind the windows: CC0 panoramas from Poly Haven, via the Open HDRI 1K collection
+Rendering: three.js, MIT
+
+Street furniture, boats, tram, castle, lighthouse and village houses
+All from Sketchfab, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) unless noted. Changed for this game: resized, simplified, repainted, shading added.
+- "Air conditioner external unit | Game-ready model" by GhInko, https://sketchfab.com/3d-models/b7a9a04e62144bdc85d5580e594b0b22
+
+- "Cafe set" by lukasvop, https://sketchfab.com/3d-models/c281ef0acaa04375a502c56649f32ed8
+- "Castle Villalonso (Zamora, Spain)" by mookan, https://sketchfab.com/3d-models/5dbe4dc71d8841339e5e602cdcc3f1fc
+- "Classic Park Bench (Low Poly)" by berkgedik, https://sketchfab.com/3d-models/01a5b64427984632bb44242da3813bb1
+- "Dumpster | FREE GAME ASSET | Agustin Honnun" by Agustin_Honnun, https://sketchfab.com/3d-models/5c6036f09cbc443da7c5a55df695c3dc
+- "Falkenried A - old tram" by RafalTlalka, https://sketchfab.com/3d-models/543c7d2661b5408ea0c371ec713a21df
+- "Fisher boat" by Batuhan13, https://sketchfab.com/3d-models/385b039e95754dca8d8c045ed0c515cf
+- "Fishing boat" by Pabooklas, https://sketchfab.com/3d-models/f4b38ccf5ffb46018aa7931c0e106654
+- "Flower pot" by Ryoce, https://sketchfab.com/3d-models/ea1e03b01f8d45039d900e379f1f87d0
+- "Fumay House 1 [France]" by Lost_Gecko, https://sketchfab.com/3d-models/b75d4fbbee614c4898ee5214b9fd04aa
+- "Le Mans House 2 [France]" by Lost_Gecko, https://sketchfab.com/3d-models/e4243d45b981443f9042a2a48e2f7040
+- "Lion Statue - optimized" by nebulousflynn (CC0), https://sketchfab.com/3d-models/62662d27c94d4994b2479b8de3a66ca7
+- "Medieval Fountain Empty (Free)" by wolfgar74, https://sketchfab.com/3d-models/952a9c257db641229902c36abb97e8bc
+- "Obelisk Fountain [Nivelles, Belgium]" by Lost_Gecko, https://sketchfab.com/3d-models/865c11f09ecf4607829227a16304409b
+- "Old pier (Game ready)" by PT34, https://sketchfab.com/3d-models/3c21842960a74452a13609a584f38762
+- "Park Bench" by RBG_illustrations, https://sketchfab.com/3d-models/2ee2bc87756d4bf0932d83ab860ddb8f
+- "Public Bin ( Free )" by ChubbyPanda, https://sketchfab.com/3d-models/f4440ba1c72f42bb887110ada7dcf3ca
+- "Realistic Palm Tree Model vol.1" by aliyeredon, https://sketchfab.com/3d-models/24bc514ac5e04e56a97fcb9b555aa67d
+- "Red Post Box" by FameProductions, https://sketchfab.com/3d-models/5df877728aa54fd4b35d54bfe2f5c39b
+- "Road barrier "ROAD CLOSED"" by jocelyncrofts, https://sketchfab.com/3d-models/a991c728eedb4f11b675f47039512151
+- "Sailboat" by YevheniiDubiaha, https://sketchfab.com/3d-models/84f398b362bf47b495822f529d69a696
+- "Sailboat" by sergeif, https://sketchfab.com/3d-models/76d0b1e24be14d2f9a524bfce3001aeb
+- "Simple Short Crate" by Blender3D, https://sketchfab.com/3d-models/a2bf450ffba34be5a997b74d4bb7c8b6
+- "Tramain House 1 [France]" by Lost_Gecko, https://sketchfab.com/3d-models/ba987b3d4a1e4b96822048f5cc32c4ec
+- "Trash Can 02" by katykate, https://sketchfab.com/3d-models/a4ca1a1764e841cc9ce9259e699aebd9
+- "Trash bags" by ostapblendercg, https://sketchfab.com/3d-models/cd134204748b4e28a9e3494638cc595f
+- "Troyes House 3 [France]" by Lost_Gecko, https://sketchfab.com/3d-models/0bbe8284b4db4c60970dd4ebb01ea6f2
+- "Victorian Street Lantern" by Shaddy, https://sketchfab.com/3d-models/4c23a8c8d15c45118c4879e3712eb5b7
+- "Water Fountain" by leonorrdxd, https://sketchfab.com/3d-models/0d3786d7865a45e0a0bf4a14e4644bf2
+- "White outdoor Umbrella" by Ngo.Phuoc.Truong, https://sketchfab.com/3d-models/d6c9705a4f8e421ea473196ab9910088
+- "Yacht" by sergeif, https://sketchfab.com/3d-models/0dd451f295d049cea20c17d3ffa87ee3
+- "Yellow bicycle" by volkovatatyana, https://sketchfab.com/3d-models/4cc719f387cb4cb4aea6e12a27e06e2e
+- "lighthouse" by Lora_o, https://sketchfab.com/3d-models/dab98033118949728804bfc5f4076b8f
+
+Wall, shopfront, advert and mural pictures were generated for this game with FLUX.2 klein (Apache 2.0) and Gemini image models. Shop names, signs and brands in the city are invented.
+Depth of the shopfronts was estimated with Depth Anything V2 Small (Apache 2.0).

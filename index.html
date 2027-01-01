@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Porto Brasa</title>
+<meta name="description" content="An original open-world driving and crime game in your browser. Take cars, run story jobs, race, fly, sail and shake off the patrol in a sunlit Atlantic harbour city.">
+<meta property="og:type" content="website"><meta property="og:title" content="Porto Brasa"><meta property="og:description" content="An original open-world driving and crime game in your browser. Take cars, run story jobs, race, fly, sail and shake off the patrol in a sunlit Atlantic harbour city.">
+<meta property="og:url" content="https://siddhakarora7-art.github.io/porto-brasa/"><meta property="og:image" content="https://siddhakarora7-art.github.io/porto-brasa/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c2238"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Porto Brasa">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="css/ui.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Porto Brasa game view" tabindex="0"></canvas>
+<div id="touch" hidden><div id="stick"><i id="nub"></i></div><div id="pads"></div></div>
+<div id="hud" hidden>
+  <div id="radar"><canvas id="mini" width="400" height="400"></canvas><div id="hp"><i></i></div><p id="where"></p></div>
+  <div id="top"><p id="cash">€0</p><div id="heat" aria-label="Heat"></div><p id="ammo"></p><p id="timer"></p><p id="race"></p></div>
+  <p id="goal"></p>
+  <div id="toasts" aria-live="polite"></div>
+  <p id="prompt"></p>
+  <div id="speed"><b>0</b><span>km/h</span><em></em></div>
+  <i id="cross"></i>
+  <p id="count"></p>
+  <p id="saved" role="status"></p>
+</div>
+<div id="letter"></div>
+<p id="say" aria-live="polite"></p>
+<button id="skip" hidden>Skip</button>
+<div id="banner"><h2></h2><p></p></div>
+<div id="phone" hidden></div>
+<main id="title">
+  <div class="tiles" aria-hidden="true"></div>
+  <div class="in">
+    <h1><span>Porto</span><span>Brasa</span></h1>
+    <p id="lede">Inês Calado delivers parcels, returns other people’s cars, and wants her brother’s name back.</p>
+    <div id="load"><p id="ltext">Starting up</p><div><i></i></div></div>
+    <nav id="menu" hidden>
+      <button id="go">Play</button><button id="fresh" class="alt" hidden>New game</button><button id="how" class="alt">Controls</button>
+      <label>Graphics <select id="gfx"></select></label>
+      <p id="sv"></p>
+    </nav>
+    <div id="help" hidden></div>
+    <p id="fine">An original game. <button id="cred">Credits</button></p>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

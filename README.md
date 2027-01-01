@@ -1,0 +1,44 @@
+# Porto Brasa
+
+An original open-world driving and crime game that runs in the browser.
+
+**[Play it here](https://siddhakarora7-art.github.io/porto-brasa/)**
+
+![The old town of Porto Brasa](cover.jpg)
+
+You are Inês Calado, a courier in a sunlit Atlantic harbour city. Her brother has been framed, and the jobs she takes are the way to clear his name. The story, characters, city, cars, brands and music were made for this game.
+
+## What is in it
+
+- Six story jobs, with conversations you can skip
+- A city, countryside, mountain pass, villages, a castle and an island across a bridge
+- Eleven road vehicles, plus planes, speedboats and a tram you can ride
+- Street races, time trials, stunt jumps, parachute drops, taxi fares and courier runs
+- Day and night, rain, traffic, crowds and five levels of police heat
+
+## Controls
+
+| | Keyboard and mouse | Phone |
+|---|---|---|
+| Move or drive | W A S D | Left stick |
+| Look | Mouse | Drag the right side |
+| Talk, get in or out | E | On-screen button |
+| Phone and map | M | On-screen button |
+
+A gamepad works too. The full list is under Controls on the title screen.
+
+Progress is saved in the browser on the device you play on.
+
+## Run it yourself
+
+There is nothing to build. Serve the folder with any web server and open it:
+
+```
+python3 -m http.server 8000
+```
+
+Then go to http://localhost:8000. It needs a browser with WebGL 2 and an internet connection, because three.js is loaded from jsDelivr.
+
+## Credits
+
+Many of the vehicles and street models are licensed CC BY 4.0, so their credits have to stay with the game. See [CREDITS.txt](CREDITS.txt), which is also shown on the title screen.
