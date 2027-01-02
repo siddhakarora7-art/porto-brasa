@@ -1,9 +1,10 @@
 // Progress: kept in the player's own private storage on their Claude account, with a copy on the device. The newest one wins.
 const wait = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(r, ms, undefined))]);
 import { keep } from './native.js';
+const KEYF = 'porto-brasa-free', kept = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const KEY = 'porto-brasa-2', local = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('porto-brasa-1')); } catch { return null; } }, set(v) { try { keep(KEY, v ? JSON.stringify(v) : null); v ? localStorage.setItem(KEY, JSON.stringify(v)) : (localStorage.removeItem(KEY), localStorage.removeItem('porto-brasa-1')); return true; } catch { return false; } } };
 export class Cloud {
-  constructor() { this.where = 'device'; this.at = 0; this.err = 0; this.known = false; this.found = null; this.on = () => { }; this.local = local.get(); this.start = this.open(); }
+  constructor() { this.where = 'device'; this.at = 0; this.err = 0; this.known = false; this.found = null; this.on = () => { }; this.local = local.get(); this.localF = kept(KEYF); this.foundF = null; this.start = this.open(); }
   // resolves with the best save there is, or null
   async open() {
     try {
@@ -13,16 +14,19 @@ export class Cloud {
   }
   // nothing is ever written before a read has really answered, so an old save cannot be wiped by a slow connection
   async read() {
-    for (let k = 0; k < 6 && !this.known; k++) { const s = await wait(this.doc.get(), 12000); if (s && (s.exists || !s.metadata?.fromCache)) { this.known = true; this.where = 'account'; if (s.exists) { const d = s.data(); this.found = d.save ? JSON.parse(d.save) : null; this.opts = d.opts ? JSON.parse(d.opts) : null; this.at = d.t || 0; } break; } await new Promise(r => setTimeout(r, 1500 * (k + 1))); }
+    for (let k = 0; k < 6 && !this.known; k++) { const s = await wait(this.doc.get(), 12000); if (s && (s.exists || !s.metadata?.fromCache)) { this.known = true; this.where = 'account'; if (s.exists) { const d = s.data(); this.found = d.save ? JSON.parse(d.save) : null; this.foundF = d.free ? JSON.parse(d.free) : null; this.opts = d.opts ? JSON.parse(d.opts) : null; this.at = d.t || 0; } break; } await new Promise(r => setTimeout(r, 1500 * (k + 1))); }
     if (!this.known) setTimeout(() => this.read().then(() => { if (this.known) { this.late?.(this.best()); this.pump(); } }), 20000);
   }
   best() { const a = this.local, b = this.found; return !b ? a : !a ? b : (b.t || 0) >= (a.t || 0) ? b : a; }
-  put(save, opts, now) { if (save) { save.t = Date.now(); this.local = save; if (local.set(save) && this.where === 'device') { this.at = save.t; this.on('ok'); } } this.next = { save: save ?? this.next?.save ?? this.local, opts: opts ?? this.next?.opts ?? this.opts }; this.pump(now); }
+  bestFree() { const a = this.localF, b = this.foundF; return !b ? a : !a ? b : (b.t || 0) >= (a.t || 0) ? b : a; }
+  // Free Will has its own slot, beside the story and never over it
+  putFree(save, now) { save.t = Date.now(); this.localF = save; const s = JSON.stringify(save); try { localStorage.setItem(KEYF, s); } catch { } keep(KEYF, s); if (this.where === 'device') { this.at = save.t; this.on('ok'); } this.next = { save: this.next?.save ?? this.best(), opts: this.next?.opts ?? this.opts }; this.pump(now); }
+  put(save, opts, now) { if (opts) this.opts = opts; if (save) { save.t = Date.now(); this.local = save; if (local.set(save) && this.where === 'device') { this.at = save.t; this.on('ok'); } } this.next = { save: save ?? this.next?.save ?? this.best(), opts: opts ?? this.next?.opts ?? this.opts }; this.pump(now); }
   wipe() { this.local = this.found = null; local.set(null); this.next = { save: null, opts: this.opts }; this.pump(true); }
   async pump(now) {
     if (!this.doc || !this.known || this.busy || !this.next) return; const gap = (now ? 700 : 7000) * (1 + this.err * 2) - (performance.now() - (this.sent ?? -1e9)); if (gap > 0) { clearTimeout(this.tm); this.tm = setTimeout(() => this.pump(now), gap); return; }
     const n = this.next; this.next = null; this.busy = true; this.sent = performance.now(); const t = Date.now();
-    try { await this.doc.set({ v: 1, t, save: n.save ? JSON.stringify(n.save) : '', opts: n.opts ? JSON.stringify(n.opts) : '' }); this.at = t; this.err = 0; this.found = n.save; this.on('ok'); } catch (e) { this.err = Math.min(6, this.err + 1); this.next ||= n; this.on('fail'); console.warn('save', e?.message); }
+    try { await this.doc.set({ v: 1, t, save: n.save ? JSON.stringify(n.save) : '', free: this.bestFree() ? JSON.stringify(this.bestFree()) : '', opts: n.opts ? JSON.stringify(n.opts) : '' }); this.at = t; this.err = 0; this.found = n.save; this.on('ok'); } catch (e) { this.err = Math.min(6, this.err + 1); this.next ||= n; this.on('fail'); console.warn('save', e?.message); }
     this.busy = false; if (this.next) this.pump();
   }
   // before leaving or restarting: push what is left, but never hang

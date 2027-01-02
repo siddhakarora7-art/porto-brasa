@@ -103,7 +103,7 @@ export class Crowd {
 export class Patrol {
   constructor(g) { this.g = g; this.cars = []; this.men = []; this.heat = 0; this.level = 0; this.seen = 0; this.lx = 0; this.lz = 0; this.t = 0; this.arrest = 0; this.cool = 0; }
   static TH = [0, 12, 45, 100, 180, 280];
-  crime(pts, x, z, sure) { const g = this.g; if (g.noHeat) return; const near = sure || this.cars.some(c => Math.hypot(c.x - x, c.z - z) < 90) || this.men.some(c => Math.hypot(c.x - x, c.z - z) < 60) || g.crowd.list.some(p => !p.down && Math.hypot(p.x - x, p.z - z) < 45); if (!near) return; const cap = pts < 8 ? 40 : pts < 20 ? 120 : 400; if (this.heat < cap) this.heat = Math.min(cap, this.heat + pts); this.see(); this.relevel(); }
+  crime(pts, x, z, sure) { const g = this.g; if (g.noHeat || g.free?.calm) return; const near = sure || this.cars.some(c => Math.hypot(c.x - x, c.z - z) < 90) || this.men.some(c => Math.hypot(c.x - x, c.z - z) < 60) || g.crowd.list.some(p => !p.down && Math.hypot(p.x - x, p.z - z) < 45); if (!near) return; const cap = pts < 8 ? 40 : pts < 20 ? 120 : 400; if (this.heat < cap) this.heat = Math.min(cap, this.heat + pts); this.see(); this.relevel(); }
   set(level) { this.heat = Math.max(this.heat, Patrol.TH[level] + 1); this.see(); this.relevel(); }
   see() { this.lx = this.g.pl.x; this.lz = this.g.pl.z; this.seen = 0; }
   relevel() { let l = 0; while (l < 5 && this.heat >= Patrol.TH[l + 1]) l++; if (l > this.level) this.g.ui.heat(l, true); else if (l < this.level) this.g.ui.heat(l, false); this.level = l; }
