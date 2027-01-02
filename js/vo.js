@@ -1,7 +1,8 @@
 // The cast's voices. The recordings are bundled twenty to a file, in script order; the index says where each line sits.
 export const key = (who, t) => { let a = 0x811c9dc5, b = 0x1b873593; for (const c of who + '|' + t) { const k = c.codePointAt(0); a = Math.imul(a ^ k, 0x01000193) >>> 0; b = Math.imul(b + k, 0x85ebca6b) >>> 0; b ^= b >>> 13; } return a.toString(36) + (b >>> 0).toString(36).slice(0, 4); };
 export class Voice {
-  constructor(au) { this.au = au; this.ix = {}; this.buf = new Map(); this.pk = new Map(); this.on = true; this.src = null; fetch('assets/vo/index.json').then(r => r.ok ? r.json() : {}).then(j => { this.ix = j; }).catch(() => { }); }
+  constructor(au) { this.au = au; this.ix = {}; this.buf = new Map(); this.pk = new Map(); this.on = true; this.src = null; fetch('assets/vo/index.json').then(r => r.ok ? r.json() : {}).then(j => { this.ix = j; }).catch(() => { }); this.lp = {}; fetch('assets/vo/lips.json').then(r => r.ok ? r.json() : {}).then(j => { this.lp = j; }).catch(() => { }); }
+  lips(who, t) { return this.lp[key(who, t)] || null; }
   has(who, t) { const k = key(who, t); return this.ix[k] ? k : null; }
   get(k) { let p = this.buf.get(k); if (!p) { const [, n, o, l] = this.ix[k]; p = this.pack(n).then(b => this.au.c.decodeAudioData(b.slice(o, o + l))).catch(() => { this.buf.delete(k); return null; }); this.buf.set(k, p); if (this.buf.size > 90) this.buf.delete(this.buf.keys().next().value); } return p; }
   pack(n) { let p = this.pk.get(n); if (!p) { p = fetch(`assets/vo/p${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); p.catch(() => this.pk.delete(n)); this.pk.set(n, p); if (this.pk.size > 4) this.pk.delete(this.pk.keys().next().value); } return p; }

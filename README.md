@@ -10,6 +10,7 @@ You are Inês Calado, a courier in a sunlit Atlantic harbour city. Six months ag
 
 ## What is in it
 
+- People with real faces: lips that follow the recorded voices, blinks, moods, and eyes that meet yours
 - Thirteen voiced story jobs with checkpoints, three stars each, two choices, two endings, and conversations you can skip
 - A car showroom you walk round, with colours to choose and test drives, and a workshop that fits paint finishes, stripes, wheels, tinted glass, wings, underglow and engine parts
 - Homes to buy, from a loft in the old town to a seafront penthouse

@@ -1,6 +1,7 @@
 // Progress: kept in the player's own private storage on their Claude account, with a copy on the device. The newest one wins.
 const wait = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(r, ms, undefined))]);
-const KEY = 'porto-brasa-2', local = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('porto-brasa-1')); } catch { return null; } }, set(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : (localStorage.removeItem(KEY), localStorage.removeItem('porto-brasa-1')); return true; } catch { return false; } } };
+import { keep } from './native.js';
+const KEY = 'porto-brasa-2', local = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('porto-brasa-1')); } catch { return null; } }, set(v) { try { keep(KEY, v ? JSON.stringify(v) : null); v ? localStorage.setItem(KEY, JSON.stringify(v)) : (localStorage.removeItem(KEY), localStorage.removeItem('porto-brasa-1')); return true; } catch { return false; } } };
 export class Cloud {
   constructor() { this.where = 'device'; this.at = 0; this.err = 0; this.known = false; this.found = null; this.on = () => { }; this.local = local.get(); this.start = this.open(); }
   // resolves with the best save there is, or null
