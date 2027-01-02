@@ -75,3 +75,6 @@ Furniture and fittings inside the shops and the flat, resized and repainted. CC 
 - "Wooden Wardrobe" by shedmon, https://sketchfab.com/3d-models/b9db1b526f86472c9cd2f6a925169fd2
 
 Character voices were synthesised for this game with Kokoro-82M by hexgrad (Apache 2.0), https://huggingface.co/hexgrad/Kokoro-82M. They are blends and imitate no real person.
+
+Fonts, SIL Open Font License 1.1: Barlow Condensed by Jeremy Tribby, Big Shoulders Display by Patric King, Bungee by David Jonathan Ross.
+3D library: three.js, MIT.

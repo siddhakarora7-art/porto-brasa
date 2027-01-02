@@ -11,7 +11,9 @@ You are Inês Calado, a courier in a sunlit Atlantic harbour city. Six months ag
 ## What is in it
 
 - Thirteen voiced story jobs with checkpoints, three stars each, two choices, two endings, and conversations you can skip
-- Shops you can walk into: cafés, taverns, barbers, clothes shops, corner shops and arcades, plus a flat of your own
+- A car showroom you walk round, with colours to choose and test drives, and a workshop that fits paint finishes, stripes, wheels, tinted glass, wings, underglow and engine parts
+- Homes to buy, from a loft in the old town to a seafront penthouse
+- Shops you can walk into: cafés, taverns, barbers, clothes shops, opticians, corner shops and arcades. Everything is bought with cash earned in the game
 - Cars with four simulated wheels: suspension, tyre grip, gearbox, differential and weight transfer, with driving aids you can turn down or off
 - A co-driver who reads the road, rivals on the same physics as you, a braking guide and a rewind
 - A city, countryside, mountain pass, villages, a castle and an island across a bridge
@@ -43,7 +45,7 @@ There is nothing to build. Serve the folder with any web server and open it:
 python3 -m http.server 8000
 ```
 
-Then go to http://localhost:8000. It needs a browser with WebGL 2 and an internet connection, because three.js is loaded from jsDelivr.
+Then go to http://localhost:8000. It needs a browser with WebGL 2. Nothing is loaded from elsewhere.
 
 ## Credits
 

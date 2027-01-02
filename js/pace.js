@@ -1,7 +1,7 @@
 // Keeps the picture moving evenly. It watches the time between screen refreshes, trades sharpness for speed in small steps,
 // and if sixty pictures a second can't be held it settles on a rock-steady thirty, which looks far smoother than a wobbling forty-five.
 export class Pace {
-  constructor(game, auto) { this.g = game; this.auto = auto; this.h = []; this.mode = 60; this.bad = 0; this.good = 0; this.trims = 0; this.top = game.Q?.lite ? 1.2 : 1; this.ceil = this.top; this.odd = 0; this.t = 0; this.carry = 0; this.hz = 0; this.fix = 0; this.cap = 0; }
+  constructor(game, auto) { this.g = game; this.auto = auto; this.h = []; this.mode = 60; this.bad = 0; this.good = 0; this.trims = 0; this.top = game.Q?.lite ? 1.25 : 1; this.ceil = this.top; this.odd = 0; this.t = 0; this.carry = 0; this.hz = 0; this.fix = 0; this.cap = 0; }
   // returns the time step for this refresh, or 0 to skip drawing it
   step(raw) {
     if (raw > .25) { this.h.length = 0; this.hold = 0; this.skip = 0; return 1 / 60; } this.t += raw; this.h.push(raw); if (this.h.length > 45) this.h.shift();

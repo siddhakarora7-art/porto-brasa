@@ -59,7 +59,7 @@ export class Fun {
   }
   // ---- cars of your own
   owned(i) { return this.g.cars.find(c => c.own === i && !c.gone); }
-  give(c, i) { const o = this.g.stats.own[i]; if (!o) return c; c.own = i; c.s = tuned(o.k, o); c.color.setHex(o.c); c.keepT = 1e9; c.mine = 1; return c; }
+  give(c, i) { const o = this.g.stats.own[i]; if (!o) return c; c.own = i; c.s = tuned(o.k, o); c.color.setHex(o.c); c.mod = o.m ? { ...o.m } : undefined; c.keepT = 1e9; c.mine = 1; return c; }
   buy(k, hex) { const g = this.g, n = PRICE[k]; if (g.stats.cash < n) return 'You need €' + (n - g.stats.cash).toLocaleString('en') + ' more.'; g.pay(-n); g.stats.own.push({ k, c: hex, e: 0, t: 0, a: 0 }); g.save(true); return this.deliver(g.stats.own.length - 1); }
   tune(i, w) { const g = this.g, o = g.stats.own[i], n = TUNE[w][1][o[w] || 0]; if (n === undefined) return ''; if (g.stats.cash < n) return 'You need €' + (n - g.stats.cash).toLocaleString('en') + ' more.'; g.pay(-n); o[w] = (o[w] || 0) + 1; const c = this.owned(i); if (c) c.s = tuned(o.k, o); g.au.spray(); g.save(true); return `${TUNE[w][0]} upgraded.`; }
   deliver(i) {
@@ -67,7 +67,7 @@ export class Fun {
   }
   count(w) { const s = this.g.stats; return w === 'jumps' ? JUMPS.filter(j => (s.jumps[j.id] || 0) >= j.goal).length : w === 'races' ? RACES.filter(R => s.won[R.id]).length : w === 'drops' ? this.targets.filter(t => s.drops[t.id] !== undefined && s.drops[t.id] < 10.8).length : 0; }
   // what is where, for the map
-  icons() { const g = this.g, s = g.stats, o = []; for (const h of g.crafts.homes) o.push([h.o ? h.o.x : h.x, h.o ? h.o.z : h.z, h.t]); for (const j of JUMPS) o.push([j.x, j.z, (s.jumps[j.id] || 0) >= j.goal ? 'jump1' : 'jump']); for (const t of this.targets) o.push([t.x, t.z, 'drop']); for (const c of g.cars) if (c.own != null && c !== g.pl.car) o.push([c.x, c.z, 'own']); for (const t of g.trams?.list || []) o.push([t.x, t.z, 'tram']); if (!g.jobs.cur) for (const R of RACES) { const p = R.at ||= this.grid(R); if (p) o.push([p.x, p.z, s.won[R.id] ? 'race1' : 'race']); } return o; }
+  icons() { const g = this.g, s = g.stats, o = g.store ? g.store.icons() : []; for (const h of g.crafts.homes) o.push([h.o ? h.o.x : h.x, h.o ? h.o.z : h.z, h.t]); for (const j of JUMPS) o.push([j.x, j.z, (s.jumps[j.id] || 0) >= j.goal ? 'jump1' : 'jump']); for (const t of this.targets) o.push([t.x, t.z, 'drop']); for (const c of g.cars) if (c.own != null && c !== g.pl.car) o.push([c.x, c.z, 'own']); for (const t of g.trams?.list || []) o.push([t.x, t.z, 'tram']); if (!g.jobs.cur) for (const R of RACES) { const p = R.at ||= this.grid(R); if (p) o.push([p.x, p.z, s.won[R.id] ? 'race1' : 'race']); } return o; }
   grid(R, s = 34, l = 0, off = 0) { const a = nodeAt(...R.S[0]), b = nodeAt(...R.S[1]); if (!a || !b) return null; const q = route(a, b), e = a.out.find(x => x.b === q[1]); if (!e) return null; const P = e.paths[Math.min(l, e.paths.length - 1)], o = pathAt(P, Math.min(s, P.len - 4), {}); return { x: o.x - o.dz * off, z: o.z + o.dx * off, yaw: Math.atan2(o.dx, o.dz), e }; }
 }
 // ---- job generators, run by the job engine (this = Jobs)

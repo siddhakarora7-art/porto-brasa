@@ -52,17 +52,17 @@ void main(){ vec2 p=vWP.xz; vec3 V=normalize(cameraPosition-vWP); float L=length
     const g = new THREE.CircleGeometry(7000, 64); g.rotateX(-Math.PI / 2); this.sea = new THREE.Mesh(g, m); this.sea.position.y = 0; this.sea.renderOrder = 6; scene.add(this.sea);
   }
   set(hour, rain = 0) {                                                  // hour 0..24
-    const u = this.u, a = (hour - 6.2) / 12.6 * Math.PI, alt = Math.sin(a) * .92, az = Math.cos(a);
+    const u = this.u, a = (hour - 6.2) / 12.6 * Math.PI, alt = Math.sin(a) * .80, az = Math.cos(a);
     const day = smooth(-.10, .22, alt), low = smooth(.42, .02, alt) * smooth(-.24, -.02, alt), night = 1 - smooth(-.14, .06, alt), C = (r, g, b) => [r, g, b];
     const v = new THREE.Vector3(az * .86, Math.max(alt, -.3), .30 + .42 * Math.abs(alt)).normalize(); u.uSun.value.copy(v);
     const mix3 = (t, A, B) => A.map((x, i) => lerp(x, B[i], t));
-    let zen = mix3(day, C(.010, .017, .040), C(.092, .205, .430)), hor = mix3(day, C(.040, .046, .072), C(.50, .66, .82)), glow = C(.10, .10, .08).map(x => x * day), sc = mix3(smooth(.02, .46, alt), C(5.4, 2.35, .80), C(5.1, 4.62, 3.95)).map(x => x * smooth(-.05, .07, alt));
+    let zen = mix3(day, C(.010, .017, .040), C(.070, .190, .455)), hor = mix3(day, C(.040, .046, .072), C(.50, .66, .82)), glow = C(.10, .10, .08).map(x => x * day), sc = mix3(smooth(.02, .46, alt), C(5.4, 2.35, .80), C(5.1, 4.62, 3.95)).map(x => x * smooth(-.05, .07, alt));
     zen = mix3(low * .60, zen, C(.105, .165, .335)); hor = mix3(low * .80, hor, C(.60, .455, .40)); glow = mix3(low, glow, C(1.45, .60, .19));
     const gr = rain * .85; const g1 = lerp(.02, .36, day); zen = mix3(gr, zen, C(g1 * .62, g1 * .70, g1 * .80)); hor = mix3(gr, hor, C(g1 * 1.0, g1 * 1.07, g1 * 1.14)); glow = glow.map(x => x * (1 - gr)); sc = sc.map(x => x * (1 - gr * .93));
     u.uZen.value.setRGB(...zen); u.uHor.value.setRGB(...hor); u.uGlow.value.setRGB(...glow); u.uStars.value = night * (1 - rain); u.uCloud.value = lerp(.52, 1.25, rain); u.uSunCol.value.setRGB(...sc); u.uNight.value = clamp(night + low * .55 * smooth(.16, .0, alt) + rain * .25);
-    u.uAmb.value = lerp(.05, 1, day); { const k = Math.max(0, v.y) * .055 * (1 - rain * .5), b = u.uBounce.value; b.setRGB(sc[0] * k * .92 + zen[0] * .10, sc[1] * k * .84 + zen[1] * .10, sc[2] * k * .70 + zen[2] * .10); } u.uWet.value = rain; const f = mix3(.25, hor, zen); u.uFog.value.setRGB(...f); u.uFogSun.value.setRGB(...f.map((x, i) => x + glow[i] * .62)); u.uFogD.value = lerp(1 / 1700, 1 / 620, Math.max(rain, low * .22));
-    const moon = night > .55; this.dir = moon ? u.uMoon.value : v; this.sun.color.setRGB(...(moon ? C(.34, .44, .62) : sc.map(x => x / 5))); this.sun.intensity = moon ? 1.0 * smooth(.55, .9, night) : 5 * .82;
-    this.exposure = lerp(1.1, 1.95, smooth(.2, 1, night)) * lerp(1, 1.12, low); this.envI = lerp(1.62, 2.7, night); G.uCSh.value = day * (1 - rain) * smooth(.06, .30, alt) * .62; this.day = day; this.low = low; this.night = night; this.hour = hour; this.rain = rain;
+    u.uAmb.value = lerp(.05, 1, day); { const k = Math.max(0, v.y) * .085 * (1 - rain * .5), b = u.uBounce.value; b.setRGB(sc[0] * k * .92 + zen[0] * .10, sc[1] * k * .84 + zen[1] * .10, sc[2] * k * .70 + zen[2] * .10); } u.uWet.value = rain; const f = mix3(.25, hor, zen); u.uFog.value.setRGB(...f); u.uFogSun.value.setRGB(...f.map((x, i) => x + glow[i] * .62)); u.uFogD.value = lerp(1 / 1700, 1 / 620, Math.max(rain, low * .22));
+    const moon = night > .55; this.dir = moon ? u.uMoon.value : v; this.sun.color.setRGB(...(moon ? C(.34, .44, .62) : sc.map(x => x / 5))); this.sun.intensity = moon ? 1.0 * smooth(.55, .9, night) : 5.6;
+    this.exposure = lerp(1.1, 1.95, smooth(.2, 1, night)) * lerp(1, 1.12, low); this.envI = lerp(1.40, 2.7, night); G.uCSh.value = day * (1 - rain) * smooth(.06, .30, alt) * .62; this.day = day; this.low = low; this.night = night; this.hour = hour; this.rain = rain;
     if (this.cl) { if (this.cl.h === undefined || Math.abs(hour - this.cl.h) > .3 || Math.abs(rain - this.cl.w) > .3) { this.cl.full = true; this.cl.tick(0, this); } this.cl.h = hour; this.cl.w = rain; }
     if (Math.abs(hour - this.envT) > .12 || Math.abs(rain - (this.envR || 0)) > .06) { this.leap = Math.abs(hour - this.envT) > .4; this.envT = hour; this.envR = rain; this.updateEnv(); }
     this.scene.environmentIntensity = this.envI;
