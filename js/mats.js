@@ -322,7 +322,7 @@ export function personMat(map, normalMap) {
   return patch(m, {
     key: 'person', lit: 1, vert: 'attribute float reg;flat varying float vReg;', vmain: 'vReg=reg;', frag: 'flat varying float vReg;float gMask=.1;',
     // the third channel of the normal picture holds skin and shine: above a half is skin
-    nmap: 'vec4 nT=texture2D(normalMap,vNormalMapUv);gMask=nT.b;vec3 mN=vec3(nT.xy*2.-1.,0.);mN.z=sqrt(max(.06,1.-dot(mN.xy,mN.xy)));normal=normalize(tbn*mN);',
+    nmap: 'vec4 nT=texture2D(normalMap,vNormalMapUv);gMask=nT.b;vec3 mN=vec3(nT.xy*2.-1.,0.);mN.y=-mN.y;mN.z=sqrt(max(.06,1.-dot(mN.xy,mN.xy)));normal=normalize(tbn*mN);',
     main: `{float y=normal.y;gAO=.70+.30*smoothstep(-.8,.3,y);vec3 e=normalize(vViewPosition);float nv=abs(dot(e,normal)),rim=pow(1.-nv,3.);vec3 b=diffuseColor.rgb;float lu=dot(b,vec3(.3,.59,.11));float hd=step(.5,vReg)*step(vReg,1.5),eye=step(1.5,vReg)*step(vReg,2.5),card=step(2.5,vReg)*step(vReg,3.5),sk=hd*smoothstep(.49,.53,gMask),gl=gMask>.51?(gMask-.53)*2.16:gMask*2.16;
  float lip=hd*(1.-sk)*smoothstep(1.7,2.3,b.r/max(b.g,.01))*smoothstep(.05,.12,b.r);float hair=max(card,hd*(1.-sk)*(1.-lip)*smoothstep(.20,.10,lu));
  roughnessFactor=mix(mix(.86,.70,gl),mix(.56,.40,gl),sk);roughnessFactor=mix(roughnessFactor,.34,lip);roughnessFactor=mix(roughnessFactor,.72,hair);
